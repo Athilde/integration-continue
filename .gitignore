@@ -1,0 +1,11 @@
+# Fichiers Python générés
+__pycache__/
+*.py[cod]
+
+# Environnement virtuel
+.venv/
+
+# Données locales Django
+db.sqlite3
+/media/
+docs/

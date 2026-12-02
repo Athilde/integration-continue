@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'list/css/style.css' %}">
+    <title>{{ pokemon.name|title }} - Le bestiaire</title>
+</head>
+<body class="page">
+    <main class="site-shell">
+        <header class="detail-header">
+            <a class="brand" href="{% url 'pokemon_list' %}">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>Le bestiaire</span>
+            </a>
+            <a class="back-link" href="{% url 'pokemon_list' %}">← Retour au registre</a>
+        </header>
+
+        <article class="detail-panel">
+            <nav class="pagination detail-pagination" aria-label="Navigation entre les Pokémon">
+                {% if previousPokemonId %}
+                    <a class="button button--secondary" href="{% url 'pokemon_detail' previousPokemonId %}">← Pokémon précédent</a>
+                {% else %}
+                    <span class="button button--secondary button--disabled" aria-disabled="true">← Pokémon précédent</span>
+                {% endif %}
+                {% if nextPokemonId %}
+                    <a class="button button--secondary" href="{% url 'pokemon_detail' nextPokemonId %}">Pokémon suivant →</a>
+                {% else %}
+                    <span class="button button--secondary button--disabled" aria-disabled="true">Pokémon suivant →</span>
+                {% endif %}
+            </nav>
+
+            <section class="pokemon-portrait">
+                <p class="eyebrow">Fiche de créature</p>
+                <h1>{{ pokemon.name|title }}</h1>
+                {% if image %}
+                    <div class="image-frame">
+                        <img src="{{ image }}" alt="Illustration de {{ pokemon.name }}">
+                    </div>
+                {% else %}
+                    <div class="image-frame image-placeholder">Illustration indisponible</div>
+                {% endif %}
+                <div class="type-list" aria-label="Types">
+                    {% for type_name in pokemon.types %}
+                        <span class="type-badge">{{ type_name|title }}</span>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="stats-section">
+                <p class="eyebrow">Caractéristiques</p>
+                <h2>Statistiques</h2>
+                <dl class="measurements">
+                    <div>
+                        <dt>Taille</dt>
+                        <dd>
+                            {% if height %}{{ height|floatformat:1 }} m{% else %}—{% endif %}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Poids</dt>
+                        <dd>
+                            {% if weight %}{{ weight|floatformat:1 }} kg{% else %}—{% endif %}
+                        </dd>
+                    </div>
+                </dl>
+                <ul class="stats-grid">
+                    <li><span>PV</span><strong>{{ stats.hp }}</strong></li>
+                    <li><span>Attaque</span><strong>{{ stats.attack }}</strong></li>
+                    <li><span>Défense</span><strong>{{ stats.defense }}</strong></li>
+                    <li><span>Attaque spéciale</span><strong>{{ stats.special_attack }}</strong></li>
+                    <li><span>Défense spéciale</span><strong>{{ stats.special_defense }}</strong></li>
+                    <li><span>Vitesse</span><strong>{{ stats.speed }}</strong></li>
+                </ul>
+
+                {% if pokemon.cry_url %}
+                    <div class="pokemon-cry" data-audio-player>
+                        <h3>Cri du Pokémon</h3>
+                        <audio class="pokemon-audio" preload="none" src="{{ pokemon.cry_url }}"></audio>
+                        <button class="audio-button" type="button" data-audio-toggle aria-pressed="false">
+                            <span class="audio-button-icon" data-audio-icon aria-hidden="true">▶</span>
+                            <span class="audio-button-copy">
+                                <span class="audio-button-label" data-audio-label>Écouter le cri</span>
+                                <span class="audio-button-caption">Son officiel du Pokémon</span>
+                            </span>
+                        </button>
+                        <p class="audio-message" data-audio-message role="status" aria-live="polite"></p>
+                    </div>
+                {% endif %}
+            </section>
+        </article>
+
+        <footer class="site-footer">Données fournies par PokeAPI.</footer>
+    </main>
+    <script src="{% static 'list/js/audio-player.js' %}" defer></script>
+</body>
+</html>

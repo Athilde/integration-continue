@@ -1,0 +1,111 @@
+@media (max-width: 700px) {
+    .page {
+        padding: 20px 12px;
+    }
+
+    .hero {
+        padding: 27px 20px 30px;
+    }
+
+    .hero::before,
+    .hero::after {
+        display: none;
+    }
+
+    .content-panel {
+        padding: 22px 17px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .battle-teams {
+        grid-template-columns: 1fr;
+    }
+
+    .team-card {
+        padding: 16px;
+    }
+
+    .pokemon-fields-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-actions > * {
+        flex: 1 1 auto;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .pokemon-grid {
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: 10px;
+    }
+
+    .pokemon-card {
+        min-height: 205px;
+        padding: 12px;
+    }
+
+    .pokemon-link {
+        font-size: 1.05rem;
+    }
+
+    .pokemon-image-frame img {
+        height: 130px;
+    }
+
+    .detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .detail-panel {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        padding: 26px 18px;
+    }
+
+    .image-frame {
+        min-height: 230px;
+    }
+
+    .image-frame img {
+        max-height: 245px;
+    }
+}
+
+@media (max-width: 420px) {
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+
+    .page-jump {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .page-indicator {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+}
