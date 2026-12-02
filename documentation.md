@@ -1,5 +1,7 @@
 # Tests et intégration continue
 
+SIMONIN Mathilde
+
 Ce fichier explique les tests du projet, les choix techniques et le workflow GitHub Actions.
 
 ## Tests unitaires

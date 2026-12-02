@@ -1,5 +1,7 @@
 # Pokédex
 
+SIMONIN Mathilde
+
 Application web développée avec Django pour consulter les 251 premiers Pokémon à
 partir des données importées depuis [PokeAPI](https://pokeapi.co/), créer des
 équipes de cinq Pokémon et jouer des combats contre une IA ou un autre joueur.
